@@ -153,6 +153,7 @@ const createBooking = async (req, res, next) => {
     });
 
     const populated = await Booking.findById(booking._id)
+      .select('+completionOtp')
       .populate({
         path: 'professionalId',
         populate: { path: 'userId', select: 'name phone profileImage' },
@@ -193,8 +194,12 @@ const getMyBookings = async (req, res, next) => {
       query.status = status;
     }
 
-    const bookings = await Booking.find(query)
-      .sort({ createdAt: -1 })
+    let bookingQuery = Booking.find(query).sort({ createdAt: -1 });
+    if (req.user.role === 'customer') {
+      bookingQuery = bookingQuery.select('+completionOtp');
+    }
+
+    const bookings = await bookingQuery
       .populate('customerId', 'name email phone profileImage')
       .populate({
         path: 'professionalId',
@@ -229,6 +234,7 @@ const getMyBookings = async (req, res, next) => {
 const getBookingById = async (req, res, next) => {
   try {
     const booking = await Booking.findById(req.params.id)
+      .select('+completionOtp')
       .populate('customerId', 'name email phone profileImage')
       .populate({
         path: 'professionalId',
@@ -251,9 +257,14 @@ const getBookingById = async (req, res, next) => {
       });
     }
 
+    const bookingObj = booking.toObject();
+    if (!isCustomerOwner) {
+      delete bookingObj.completionOtp;
+    }
+
     res.json({
       success: true,
-      booking,
+      booking: bookingObj,
     });
   } catch (error) {
     next(error);
@@ -265,7 +276,7 @@ const getBookingById = async (req, res, next) => {
 // @access  Private (Professional)
 const updateBookingStatus = async (req, res, next) => {
   try {
-    const { status } = req.body;
+    const { status, otp } = req.body;
     const profile = await ProfessionalProfile.findOne({ userId: req.user._id });
 
     if (!profile) {
@@ -279,7 +290,7 @@ const updateBookingStatus = async (req, res, next) => {
       });
     }
 
-    const booking = await Booking.findById(req.params.id);
+    const booking = await Booking.findById(req.params.id).select('+completionOtp');
     if (!booking) {
       return res.status(404).json({ success: false, message: 'Booking not found.' });
     }
@@ -307,11 +318,24 @@ const updateBookingStatus = async (req, res, next) => {
       });
     }
 
-    booking.status = status;
     if (status === 'Completed') {
+      const providedOtp = String(otp || '').trim();
+      if (!/^\d{6}$/.test(providedOtp)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please enter the 6-digit completion OTP provided by the customer.',
+        });
+      }
+      if (providedOtp !== booking.completionOtp) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid completion OTP. Please verify the 6-digit code with the customer.',
+        });
+      }
       booking.completedAt = new Date();
     }
 
+    booking.status = status;
     await booking.save();
 
     const updated = await Booking.findById(booking._id)

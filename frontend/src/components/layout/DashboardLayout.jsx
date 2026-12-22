@@ -18,10 +18,12 @@ import {
   ShieldCheck,
   Menu,
   X,
+  ExternalLink,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getInitials } from '../../utils/formatters';
 import { getMediaUrl } from '../../services/api';
+import StatusBadge from '../common/StatusBadge';
 import toast from 'react-hot-toast';
 
 const CUSTOMER_NAV = [
@@ -46,7 +48,7 @@ const PROFESSIONAL_NAV = [
 ];
 
 const ADMIN_NAV = [
-  { to: '/admin/verification', label: 'Pro Verification', icon: ShieldCheck },
+  { to: '/admin/verification', label: 'Verification Queue', icon: ShieldCheck },
 ];
 
 const DashboardLayout = ({ title, subtitle, children }) => {
@@ -63,10 +65,10 @@ const DashboardLayout = ({ title, subtitle, children }) => {
 
   const portalLabel =
     user?.role === 'professional'
-      ? 'Professional Portal'
+      ? 'Professional Workspace'
       : user?.role === 'admin'
       ? 'Admin Console'
-      : 'Customer Portal';
+      : 'Customer Workspace';
 
   const handleLogout = async () => {
     await logout();
@@ -79,28 +81,28 @@ const DashboardLayout = ({ title, subtitle, children }) => {
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-white border-r border-[#E2E8F0]">
       <div className="h-16 px-5 flex items-center justify-between border-b border-[#E2E8F0]">
-        <Link to="/" className="flex items-center gap-2.5 text-[#0F172A] font-bold text-lg">
-          <span className="w-8 h-8 rounded-lg bg-[#2563EB] text-white flex items-center justify-center">
+        <Link to="/" className="flex items-center gap-2.5 text-[#0F172A] font-semibold text-lg tracking-tight">
+          <span className="w-8 h-8 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center">
             <Wrench className="w-4 h-4" aria-hidden="true" />
           </span>
           <span>FixIt</span>
         </Link>
-        <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-[#2563EB]">
+        <span className="text-[11px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#EEF2FF] text-[#4F46E5] border border-[#E0E7FF]">
           {user?.role}
         </span>
       </div>
 
-      {/* User Info Summary */}
+      {/* User Summary */}
       <div className="p-4 border-b border-[#E2E8F0]">
         <div className="flex items-center gap-3">
           {avatarUrl ? (
             <img
               src={avatarUrl}
               alt={user?.name}
-              className="w-10 h-10 rounded-full object-cover border border-[#E2E8F0] shrink-0"
+              className="w-10 h-10 rounded-lg object-cover border border-[#E2E8F0] shrink-0"
             />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-blue-50 text-[#2563EB] font-bold text-sm flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[#EEF2FF] text-[#4F46E5] font-semibold text-sm flex items-center justify-center border border-[#E0E7FF] shrink-0">
               {getInitials(user?.name)}
             </div>
           )}
@@ -110,19 +112,9 @@ const DashboardLayout = ({ title, subtitle, children }) => {
           </div>
         </div>
         {user?.role === 'professional' && professionalProfile && (
-          <div className="mt-3 flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-            <span className="text-[#64748B]">Verification</span>
-            <span
-              className={`font-semibold ${
-                professionalProfile.verificationStatus === 'Approved'
-                  ? 'text-[#16A34A]'
-                  : professionalProfile.verificationStatus === 'Rejected'
-                  ? 'text-[#DC2626]'
-                  : 'text-[#F59E0B]'
-              }`}
-            >
-              {professionalProfile.verificationStatus}
-            </span>
+          <div className="mt-3 flex items-center justify-between text-xs px-2.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <span className="text-[#475569] font-medium">Verification</span>
+            <StatusBadge status={professionalProfile.verificationStatus} />
           </div>
         )}
       </div>
@@ -136,10 +128,10 @@ const DashboardLayout = ({ title, subtitle, children }) => {
               to={item.to}
               onClick={() => setDrawerOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] ${
+                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[42px] ${
                   isActive
-                    ? 'bg-[#2563EB] text-white shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100'
+                    ? 'bg-[#EEF2FF] text-[#4F46E5] font-semibold'
+                    : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`
               }
             >
@@ -154,7 +146,7 @@ const DashboardLayout = ({ title, subtitle, children }) => {
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-[#DC2626] hover:bg-red-50 transition-colors min-h-[44px]"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-[#DC2626] hover:bg-red-50 transition-colors min-h-[42px]"
         >
           <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Logout</span>
@@ -170,11 +162,11 @@ const DashboardLayout = ({ title, subtitle, children }) => {
         <SidebarContent />
       </aside>
 
-      {/* Mobile Drawer Overlay */}
+      {/* Mobile Drawer */}
       {drawerOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-slate-900/40"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
@@ -182,13 +174,13 @@ const DashboardLayout = ({ title, subtitle, children }) => {
             role="dialog"
             aria-modal="true"
             aria-label="Dashboard navigation"
-            className="relative w-72 max-w-[85vw] h-full z-10 shadow-xl"
+            className="relative w-72 max-w-[85vw] h-full z-10 shadow-lg"
           >
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close sidebar"
-              className="absolute top-3.5 right-3.5 p-2 rounded-lg text-[#64748B] hover:bg-slate-100 z-20"
+              className="absolute top-3.5 right-3.5 p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9] z-20"
             >
               <X className="w-5 h-5" />
             </button>
@@ -205,22 +197,23 @@ const DashboardLayout = ({ title, subtitle, children }) => {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-slate-50 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] min-w-[44px] min-h-[44px] flex items-center justify-center"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-xl font-bold text-[#0F172A] truncate">{title}</h1>
+              <h1 className="text-lg sm:text-xl font-semibold text-[#0F172A] truncate">{title}</h1>
               {subtitle && <p className="text-xs text-[#64748B] truncate hidden sm:block">{subtitle}</p>}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link
               to="/"
-              className="text-xs sm:text-sm font-medium text-[#64748B] hover:text-[#2563EB] px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white"
+              className="btn-secondary min-h-[38px] py-1.5 px-3 text-xs sm:text-sm"
             >
-              Public Site
+              <span>Public Site</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
             </Link>
           </div>
         </header>

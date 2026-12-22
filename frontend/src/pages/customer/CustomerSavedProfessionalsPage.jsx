@@ -53,7 +53,7 @@ const CustomerSavedProfessionalsPage = () => {
           action={
             <Link
               to="/customer/services"
-              className="px-4 py-2.5 rounded-lg bg-[#2563EB] text-white text-sm font-semibold"
+              className="px-4 py-2.5 rounded-lg bg-[#4F46E5] text-white text-sm font-semibold"
             >
               Browse Professionals
             </Link>

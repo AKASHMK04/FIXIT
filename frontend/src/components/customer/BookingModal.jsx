@@ -96,7 +96,11 @@ const BookingModal = ({
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
-      toast.success(data.message || 'Booking request created!');
+      toast.success(
+        data.booking?.completionOtp
+          ? `Booking confirmed! Your completion OTP is ${data.booking.completionOtp}.`
+          : data.message || 'Booking request created!'
+      );
       setProblemDescription('');
       setFiles([]);
       onSuccess?.(data.booking);
@@ -125,10 +129,10 @@ const BookingModal = ({
       onClick={handleBackdropClick}
       closedby="any"
     >
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl overflow-hidden max-w-xl mx-auto">
+      <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-lg overflow-hidden max-w-xl mx-auto">
         <div className="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
           <div>
-            <h1 id="booking-modal-title" className="text-lg font-bold text-[#0F172A]">
+            <h1 id="booking-modal-title" className="text-lg font-semibold text-[#0F172A]">
               Book Service Appointment
             </h1>
             <p className="text-xs text-[#64748B]">
@@ -139,15 +143,15 @@ const BookingModal = ({
             type="button"
             onClick={onClose}
             aria-label="Close booking form"
-            className="p-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-slate-200/60"
+            className="p-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75dvh] overflow-y-auto">
           <div>
-            <label htmlFor="booking-service" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+            <label htmlFor="booking-service" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
               Select Service <span className="text-[#DC2626]">*</span>
             </label>
             <select
@@ -156,7 +160,7 @@ const BookingModal = ({
               onChange={(e) => setServiceId(e.target.value)}
               required
               autoFocus
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-[#0F172A] min-h-[44px]"
+              className="input-field"
             >
               {services.map((svc) => (
                 <option key={svc._id} value={svc._id}>
@@ -168,8 +172,8 @@ const BookingModal = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="booking-date" className="flex items-center gap-1.5 text-sm font-medium text-[#0F172A] mb-1.5">
-                <Calendar className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+              <label htmlFor="booking-date" className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F172A] mb-1.5">
+                <Calendar className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
                 Appointment Date <span className="text-[#DC2626]">*</span>
               </label>
               <input
@@ -179,18 +183,18 @@ const BookingModal = ({
                 value={bookingDate}
                 onChange={(e) => setBookingDate(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A] min-h-[44px]"
+                className="input-field"
               />
               {professional?.availability?.days?.length > 0 && (
-                <p className="text-[11px] text-[#64748B] mt-1">
+                <p className="text-[12px] text-[#64748B] mt-1">
                   Works: {professional.availability.days.join(', ')}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="booking-slot" className="flex items-center gap-1.5 text-sm font-medium text-[#0F172A] mb-1.5">
-                <Clock className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+              <label htmlFor="booking-slot" className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F172A] mb-1.5">
+                <Clock className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
                 Preferred Time <span className="text-[#DC2626]">*</span>
               </label>
               <select
@@ -198,7 +202,7 @@ const BookingModal = ({
                 value={timeSlot}
                 onChange={(e) => setTimeSlot(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-[#0F172A] min-h-[44px]"
+                className="input-field"
               >
                 <option value="">Select time slot</option>
                 {availableSlots.map((slot) => {
@@ -214,8 +218,8 @@ const BookingModal = ({
           </div>
 
           <div>
-            <label htmlFor="booking-address" className="flex items-center gap-1.5 text-sm font-medium text-[#0F172A] mb-1.5">
-              <MapPin className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+            <label htmlFor="booking-address" className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F172A] mb-1.5">
+              <MapPin className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
               Service Address <span className="text-[#DC2626]">*</span>
             </label>
             <textarea
@@ -226,13 +230,13 @@ const BookingModal = ({
               autoComplete="street-address"
               placeholder="House/Flat no., Building, Street, Locality, City"
               required
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A]"
+              className="input-field min-h-[76px]"
             />
           </div>
 
           <div>
-            <label htmlFor="booking-desc" className="flex items-center gap-1.5 text-sm font-medium text-[#0F172A] mb-1.5">
-              <FileText className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+            <label htmlFor="booking-desc" className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F172A] mb-1.5">
+              <FileText className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
               Description of the Problem <span className="text-[#DC2626]">*</span>
             </label>
             <textarea
@@ -242,13 +246,13 @@ const BookingModal = ({
               onChange={(e) => setProblemDescription(e.target.value)}
               placeholder="Describe the issue clearly so the professional arrives prepared..."
               required
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A]"
+              className="input-field min-h-[92px]"
             />
           </div>
 
           <div>
-            <label htmlFor="booking-attachment" className="flex items-center gap-1.5 text-sm font-medium text-[#0F172A] mb-1.5">
-              <Upload className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+            <label htmlFor="booking-attachment" className="flex items-center gap-1.5 text-[13px] font-medium text-[#0F172A] mb-1.5">
+              <Upload className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
               Optional Photo Attachment (max 3 images)
             </label>
             <input
@@ -257,34 +261,26 @@ const BookingModal = ({
               accept="image/png,image/jpeg,image/webp"
               multiple
               onChange={(e) => setFiles(Array.from(e.target.files || []).slice(0, 3))}
-              className="w-full text-sm text-[#64748B] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-[#E2E8F0] file:text-xs file:font-semibold file:bg-slate-50 file:text-[#0F172A] hover:file:bg-slate-100"
+              className="w-full text-sm text-[#64748B] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-[#E2E8F0] file:text-xs file:font-medium file:bg-[#F8FAFC] file:text-[#0F172A] hover:file:bg-[#F1F5F9]"
             />
           </div>
 
-          <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-4 flex items-center justify-between">
+          <div className="bg-[#EEF2FF] border border-[#E0E7FF] rounded-lg p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-[#1E40AF]">Estimated Service Price</p>
-              <p className="text-[11px] text-[#64748B]">No online payment required now</p>
+              <p className="text-xs font-semibold text-[#312E81]">Estimated Service Price</p>
+              <p className="text-[12px] text-[#475569]">No online payment required now</p>
             </div>
-            <div className="flex items-center gap-1 text-xl font-bold text-[#1E40AF]">
+            <div className="flex items-center gap-1 text-xl font-semibold text-[#4F46E5] tabular-nums">
               <IndianRupee className="w-5 h-5" aria-hidden="true" />
               <span>{selectedService ? selectedService.price.toLocaleString('en-IN') : '—'}</span>
             </div>
           </div>
 
           <div className="flex flex-wrap justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#0F172A] hover:bg-slate-50 min-h-[44px]"
-            >
+            <button type="button" onClick={onClose} className="btn-secondary">
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
-            >
+            <button type="submit" disabled={submitting} className="btn-primary">
               {submitting ? 'Confirming Booking...' : 'Confirm Booking'}
             </button>
           </div>

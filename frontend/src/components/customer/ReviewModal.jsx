@@ -59,35 +59,34 @@ const ReviewModal = ({ open, onClose, booking, onSuccess }) => {
       }}
       closedby="any"
     >
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl max-w-md mx-auto overflow-hidden">
+      <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-lg max-w-md mx-auto overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
-          <h1 id="review-modal-title" className="text-lg font-bold text-[#0F172A]">
+          <h1 id="review-modal-title" className="text-lg font-semibold text-[#0F172A]">
             Rate &amp; Review Service
           </h1>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close review dialog"
-            className="p-2 rounded-lg text-[#64748B] hover:bg-slate-200/60"
+            className="p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="text-sm text-[#64748B]">
-            Service: <strong className="text-[#0F172A]">{booking?.serviceId?.name}</strong>
-            <br />
-            Professional: <strong className="text-[#0F172A]">{booking?.professionalId?.userId?.name}</strong>
+          <div className="text-sm text-[#475569] space-y-1">
+            <p>Service: <strong className="text-[#0F172A]">{booking?.serviceId?.name}</strong></p>
+            <p>Professional: <strong className="text-[#0F172A]">{booking?.professionalId?.userId?.name}</strong></p>
           </div>
 
           <div>
-            <span className="block text-sm font-medium text-[#0F172A] mb-1.5">Your Rating</span>
+            <span className="block text-[13px] font-medium text-[#0F172A] mb-1.5">Your Rating</span>
             <StarRating rating={rating} size={26} interactive onChange={setRating} />
           </div>
 
           <div>
-            <label htmlFor="review-comment" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+            <label htmlFor="review-comment" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
               Your Experience <span className="text-[#DC2626]">*</span>
             </label>
             <textarea
@@ -99,23 +98,15 @@ const ReviewModal = ({ open, onClose, booking, onSuccess }) => {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Share feedback on punctuality, quality of work, and professionalism..."
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A]"
+              className="input-field min-h-[104px]"
             />
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#0F172A] min-h-[44px]"
-            >
+            <button type="button" onClick={onClose} className="btn-secondary">
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
-            >
+            <button type="submit" disabled={submitting} className="btn-primary">
               {submitting ? 'Submitting...' : 'Submit Review'}
             </button>
           </div>

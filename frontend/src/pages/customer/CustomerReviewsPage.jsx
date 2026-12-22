@@ -46,26 +46,26 @@ const CustomerReviewsPage = () => {
       ) : (
         <div className="space-y-8">
           {pendingBookings.length > 0 && (
-            <section className="bg-blue-50/70 border border-blue-200 rounded-xl p-5 space-y-3">
-              <h2 className="text-sm font-bold text-[#1E40AF]">
+            <section className="bg-[#EEF2FF]/70 border border-[#E0E7FF] rounded-xl p-5 space-y-3">
+              <h2 className="text-sm font-bold text-[#4338CA]">
                 Completed Services Awaiting Your Review ({pendingBookings.length})
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {pendingBookings.map((b) => (
                   <div
                     key={b._id}
-                    className="bg-white border border-blue-100 rounded-lg p-4 flex items-center justify-between gap-3"
+                    className="bg-white border border-[#E0E7FF] rounded-lg p-4 flex items-center justify-between gap-3"
                   >
                     <div>
                       <p className="text-sm font-semibold text-[#0F172A]">{b.serviceId?.name}</p>
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[#475569]">
                         {b.professionalId?.userId?.name} &middot; {formatDate(b.bookingDate)}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setReviewTarget(b)}
-                      className="px-3.5 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-semibold shrink-0"
+                      className="px-3.5 py-2 rounded-lg bg-[#4F46E5] text-white text-xs font-semibold shrink-0"
                     >
                       Write Review
                     </button>
@@ -84,16 +84,16 @@ const CustomerReviewsPage = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {reviews.map((rev) => (
-                <article
+              <article
                   key={rev._id}
-                  className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-3"
+                  className="card-minimal p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="text-base font-bold text-[#0F172A]">
                         {rev.bookingId?.serviceId?.name || 'Service Review'}
                       </h3>
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-[#475569]">
                         For {rev.professionalId?.userId?.name || 'Professional'} &middot;{' '}
                         {formatDate(rev.createdAt)}
                       </p>

@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 const LoadingSpinner = ({ label = 'Loading...', fullScreen = false }) => {
   const content = (
     <div className="flex flex-col items-center justify-center gap-3 py-12 text-[#64748B]">
-      <Loader2 className="w-8 h-8 text-[#2563EB] animate-spin" aria-hidden="true" />
+      <Loader2 className="w-7 h-7 text-[#4F46E5] animate-spin" aria-hidden="true" />
       <p className="text-sm font-medium">{label}</p>
     </div>
   );

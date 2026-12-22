@@ -60,51 +60,51 @@ const ProBookingRequestsPage = () => {
           {requests.map((b) => (
             <article
               key={b._id}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+              className="card-minimal p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
               <div className="space-y-2.5 flex-1">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-[#0F172A]">
+                  <span className="font-mono text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F172A]">
                     {b.bookingCode}
                   </span>
                   <StatusBadge status={b.status} />
                 </div>
 
                 <div>
-                  <h2 className="text-base font-bold text-[#0F172A]">{b.serviceId?.name}</h2>
-                  <p className="text-sm text-[#0F172A] font-medium mt-0.5">
-                    Customer: {b.customerId?.name}
+                  <h2 className="text-base sm:text-lg font-semibold text-[#0F172A]">{b.serviceId?.name}</h2>
+                  <p className="text-sm text-[#475569] mt-0.5">
+                    Customer: <strong className="text-[#0F172A] font-medium">{b.customerId?.name}</strong>
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm text-[#64748B]">
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-[#475569]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Phone className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
                     {b.customerId?.phone}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <Calendar className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
                     {formatDate(b.bookingDate)}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <Clock className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
                     {b.timeSlot}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                    <MapPin className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
                     {b.address}
                   </span>
                 </div>
 
-                <p className="text-xs text-[#64748B] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
-                  <strong className="text-[#0F172A]">Problem description:</strong> {b.problemDescription}
+                <p className="text-xs text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
+                  <strong className="text-[#0F172A] font-medium">Problem description:</strong> {b.problemDescription}
                 </p>
               </div>
 
-              <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#E2E8F0] lg:pl-6 shrink-0">
+              <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#E2E8F0] lg:pl-6 shrink-0">
                 <div className="lg:text-right">
                   <span className="text-xs text-[#64748B] block">Estimated Price</span>
-                  <span className="text-lg font-bold text-[#0F172A]">
+                  <span className="text-xl font-semibold text-[#0F172A] tabular-nums">
                     {formatCurrency(b.estimatedPrice)}
                   </span>
                 </div>
@@ -114,7 +114,7 @@ const ProBookingRequestsPage = () => {
                     type="button"
                     disabled={processingId === b._id}
                     onClick={() => handleStatusUpdate(b._id, 'Accepted')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold min-h-[42px] disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#16A34A] hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium min-h-[42px] disabled:opacity-60"
                   >
                     <Check className="w-4 h-4" aria-hidden="true" />
                     Accept
@@ -123,7 +123,7 @@ const ProBookingRequestsPage = () => {
                     type="button"
                     disabled={processingId === b._id}
                     onClick={() => handleStatusUpdate(b._id, 'Rejected')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-red-200 text-[#DC2626] hover:bg-red-50 text-xs sm:text-sm font-semibold min-h-[42px] disabled:opacity-60"
+                    className="btn-danger min-h-[42px] py-2 px-4 text-xs sm:text-sm"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                     Reject

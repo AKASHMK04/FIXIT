@@ -80,12 +80,12 @@ const ProAvailabilityPage = () => {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="max-w-2xl bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-6"
+          className="max-w-2xl card-minimal p-6 sm:p-7 space-y-6"
         >
           <div className="flex items-center justify-between p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
             <div>
               <h2 className="text-sm font-bold text-[#0F172A]">Accepting New Bookings</h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#475569]">
                 Turn off if you are on leave or temporarily fully booked.
               </p>
             </div>
@@ -94,7 +94,7 @@ const ProAvailabilityPage = () => {
                 type="checkbox"
                 checked={isAvailable}
                 onChange={(e) => setIsAvailable(e.target.checked)}
-                className="w-5 h-5 accent-[#2563EB]"
+                className="w-5 h-5 accent-[#4F46E5]"
               />
               <span className="text-sm font-semibold text-[#0F172A]">
                 {isAvailable ? 'Available' : 'Unavailable'}
@@ -104,7 +104,7 @@ const ProAvailabilityPage = () => {
 
           <div>
             <h2 className="flex items-center gap-2 text-sm font-bold text-[#0F172A] mb-3">
-              <Calendar className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+              <Calendar className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
               Available Working Days
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -115,15 +115,15 @@ const ProAvailabilityPage = () => {
                     key={day}
                     className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border text-sm font-medium cursor-pointer transition-colors ${
                       selected
-                        ? 'bg-blue-50 border-[#2563EB] text-[#1E40AF]'
-                        : 'bg-white border-[#E2E8F0] text-[#64748B]'
+                        ? 'bg-[#EEF2FF] border-[#4F46E5] text-[#4338CA]'
+                        : 'bg-white border-[#E2E8F0] text-[#475569]'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={selected}
                       onChange={() => toggleDay(day)}
-                      className="accent-[#2563EB]"
+                      className="accent-[#4F46E5]"
                     />
                     <span>{day}</span>
                   </label>
@@ -134,12 +134,12 @@ const ProAvailabilityPage = () => {
 
           <div>
             <h2 className="flex items-center gap-2 text-sm font-bold text-[#0F172A] mb-3">
-              <Clock className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
+              <Clock className="w-4 h-4 text-[#4F46E5]" aria-hidden="true" />
               Working Hours
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="avail-start" className="block text-xs font-medium text-[#64748B] mb-1">
+                <label htmlFor="avail-start" className="block text-xs font-medium text-[#475569] mb-1">
                   Start Time
                 </label>
                 <input
@@ -151,7 +151,7 @@ const ProAvailabilityPage = () => {
                 />
               </div>
               <div>
-                <label htmlFor="avail-end" className="block text-xs font-medium text-[#64748B] mb-1">
+                <label htmlFor="avail-end" className="block text-xs font-medium text-[#475569] mb-1">
                   End Time
                 </label>
                 <input
@@ -169,7 +169,7 @@ const ProAvailabilityPage = () => {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
+              className="px-6 py-2.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
             >
               {saving ? 'Saving...' : 'Save Availability'}
             </button>

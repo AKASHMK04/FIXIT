@@ -109,5 +109,33 @@ All demo accounts created by `npm run seed` use password: `Password123!`
    - Conflict prevention ensures the same professional cannot be double-booked for the same date and time slot.
    - Professional accepts (`Accepted`) or rejects (`Rejected`) the request.
    - Customer can cancel eligible (`Pending` / `Accepted`) bookings (`Cancelled`).
-   - Professional advances accepted jobs to `In Progress` and then `Completed`.
+   - Each booking generates a random 6-digit completion OTP visible only to the customer; the professional advances accepted jobs to `In Progress` and must enter that OTP to mark the job `Completed`.
    - Customer submits one review per `Completed` booking, which updates the professional's average rating.
+
+## Deployment (Vercel + Render + MongoDB Atlas)
+
+1. **MongoDB Atlas**
+   - Create a cluster, create a database user, allow network access (`0.0.0.0/0`), and copy your `mongodb+srv://...` connection string.
+
+2. **Backend on Render** (configured via [`render.yaml`](render.yaml))
+   - Connect your GitHub repository to Render (**New → Web Service** or **Blueprint**).
+   - **Root Directory:** `backend`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+   - **Environment Variables:**
+     - `NODE_ENV=production`
+     - `MONGO_URI=<your MongoDB Atlas URI>`
+     - `JWT_SECRET=<random secret>`
+     - `CLIENT_URL=https://<your-app>.vercel.app` *(comma-separated if multiple origins)*
+   - *(Optional)* Run `npm run seed` in the Render Shell once to populate demo accounts and sample services.
+
+3. **Frontend on Vercel** (SPA fallback configured in [`frontend/vercel.json`](frontend/vercel.json))
+   - Import the repository in Vercel.
+   - **Root Directory:** `frontend`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Environment Variable:**
+     - `VITE_API_URL=https://<your-render-service>.onrender.com/api`
+   - After deploying Vercel, ensure `CLIENT_URL` on Render matches your live Vercel URL and redeploy Render if updated.
+

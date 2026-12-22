@@ -36,7 +36,7 @@ const StarRating = ({ rating = 0, totalReviews, size = 16, interactive = false, 
         {Number(rating) > 0 ? Number(rating).toFixed(1) : 'New'}
       </span>
       {totalReviews !== undefined && (
-        <span className="text-xs text-[#64748B]">({totalReviews})</span>
+        <span className="text-xs text-[#475569]">({totalReviews})</span>
       )}
     </div>
   );

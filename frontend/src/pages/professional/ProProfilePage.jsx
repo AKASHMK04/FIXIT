@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Upload, CheckCircle2 } from 'lucide-react';
+import { Upload, CheckCircle2, MapPin, Briefcase, Award } from 'lucide-react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import StatusBadge from '../../components/common/StatusBadge';
@@ -97,20 +97,21 @@ const ProProfilePage = () => {
       {loading ? (
         <LoadingSpinner label="Loading professional profile..." />
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          className="max-w-4xl bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 space-y-6"
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-8 card-minimal p-6 sm:p-8 space-y-6"
+          >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
             <div className="flex items-center gap-4">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
                   alt={name}
-                  className="w-18 h-18 rounded-2xl object-cover border border-[#E2E8F0]"
+                  className="w-18 h-18 rounded-xl object-cover border border-[#E2E8F0]"
                 />
               ) : (
-                <div className="w-18 h-18 rounded-2xl bg-blue-50 text-[#2563EB] font-bold text-xl flex items-center justify-center">
+                <div className="w-18 h-18 rounded-xl bg-[#EEF2FF] text-[#4F46E5] font-bold text-xl flex items-center justify-center">
                   {getInitials(name)}
                 </div>
               )}
@@ -119,7 +120,7 @@ const ProProfilePage = () => {
                   <h2 className="text-lg font-bold text-[#0F172A]">{name}</h2>
                   <StatusBadge status={verificationStatus} />
                 </div>
-                <p className="text-xs text-[#64748B] mb-2">{user?.email}</p>
+                <p className="text-xs text-[#475569] mb-2">{user?.email}</p>
                 <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer">
                   <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                   Upload Profile Photo
@@ -131,7 +132,7 @@ const ProProfilePage = () => {
                   />
                 </label>
                 {profileImageFile && (
-                  <span className="ml-2 text-xs text-[#2563EB]">{profileImageFile.name}</span>
+                  <span className="ml-2 text-xs text-[#4F46E5]">{profileImageFile.name}</span>
                 )}
               </div>
             </div>
@@ -290,7 +291,7 @@ const ProProfilePage = () => {
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 onChange={(e) => setIdentityDocFile(e.target.files?.[0] || null)}
-                className="w-full text-sm text-[#64748B] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-[#E2E8F0] file:text-xs file:font-semibold file:bg-slate-50"
+                className="w-full text-sm text-[#475569] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-[#E2E8F0] file:text-xs file:font-semibold file:bg-slate-50"
               />
             </div>
           </div>
@@ -299,12 +300,83 @@ const ProProfilePage = () => {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
+              className="btn-primary"
             >
               {saving ? 'Saving Profile...' : 'Save Professional Profile'}
             </button>
           </div>
         </form>
+
+        {/* Live Profile Card Preview */}
+        <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+          <div className="card-minimal overflow-hidden">
+            <div className="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                Profile Card Preview
+              </span>
+              <StatusBadge status={verificationStatus} />
+            </div>
+            <div className="p-5 space-y-4">
+              <div className="flex items-center gap-3.5">
+                {avatarUrl ? (
+                  <img
+                    src={avatarUrl}
+                    alt={name}
+                    className="w-14 h-14 rounded-xl object-cover border border-[#E2E8F0] shrink-0"
+                  />
+                ) : (
+                  <div className="w-14 h-14 rounded-xl bg-[#EEF2FF] text-[#4F46E5] font-semibold text-base flex items-center justify-center border border-[#E0E7FF] shrink-0">
+                    {getInitials(name)}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold text-[#0F172A] truncate">{name || 'Your Name'}</h3>
+                  <span className="inline-block mt-0.5 text-xs font-medium text-[#4F46E5] bg-[#EEF2FF] px-2 py-0.5 rounded-md">
+                    {category}
+                  </span>
+                </div>
+              </div>
+
+              {bio && <p className="text-xs text-[#475569] leading-relaxed line-clamp-3">{bio}</p>}
+
+              <div className="space-y-1.5 text-xs text-[#475569] pt-2 border-t border-[#E2E8F0]">
+                <div className="flex items-center gap-2">
+                  <Briefcase className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
+                  <span>{experience || 0} yrs experience</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
+                  <span>{city || 'City not set'}</span>
+                </div>
+                {certificationsText.trim() && (
+                  <div className="flex items-center gap-2 text-[#16A34A]">
+                    <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{certificationsText}</span>
+                  </div>
+                )}
+              </div>
+
+              {skillsText.trim() && (
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#E2E8F0]">
+                  {skillsText
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                    .slice(0, 4)
+                    .map((s) => (
+                      <span
+                        key={s}
+                        className="px-2 py-0.5 rounded bg-[#F1F5F9] text-[11px] font-medium text-[#475569]"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
       )}
     </DashboardLayout>
   );

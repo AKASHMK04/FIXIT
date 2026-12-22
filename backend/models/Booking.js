@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const crypto = require('crypto');
 const { BOOKING_STATUSES } = require('../constants/categories');
 
 const bookingSchema = new mongoose.Schema(
@@ -54,6 +55,11 @@ const bookingSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    completionOtp: {
+      type: String,
+      required: true,
+      select: false,
+    },
     status: {
       type: String,
       enum: BOOKING_STATUSES,
@@ -82,6 +88,9 @@ bookingSchema.pre('validate', function (next) {
     const rand = Math.floor(10000 + Math.random() * 90000);
     const suffix = Date.now().toString().slice(-3);
     this.bookingCode = `FX-${rand}${suffix}`;
+  }
+  if (!this.completionOtp) {
+    this.completionOtp = String(crypto.randomInt(100000, 1000000));
   }
   next();
 });

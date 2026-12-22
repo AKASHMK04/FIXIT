@@ -98,6 +98,7 @@ const getCustomerOverview = async (req, res, next) => {
 
     const [allBookings, recommendedPros, popularServices] = await Promise.all([
       Booking.find({ customerId })
+        .select('+completionOtp')
         .sort({ createdAt: -1 })
         .populate({
           path: 'professionalId',
@@ -166,6 +167,7 @@ const getCustomerBookings = async (req, res, next) => {
     }
 
     const bookings = await Booking.find(query)
+      .select('+completionOtp')
       .sort({ createdAt: -1 })
       .populate({
         path: 'professionalId',

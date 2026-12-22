@@ -1,19 +1,44 @@
-const STATUS_STYLES = {
-  Pending: 'bg-amber-50 text-amber-700 border-amber-200',
-  Accepted: 'bg-blue-50 text-blue-700 border-blue-200',
-  'In Progress': 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Rejected: 'bg-red-50 text-red-700 border-red-200',
-  Cancelled: 'bg-slate-100 text-slate-600 border-slate-200',
-  Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+const STATUS_CONFIG = {
+  Pending: {
+    pill: 'bg-amber-50 text-[#D97706] border-amber-200',
+    dot: 'bg-[#D97706]',
+  },
+  Accepted: {
+    pill: 'bg-[#EEF2FF] text-[#4F46E5] border-[#E0E7FF]',
+    dot: 'bg-[#4F46E5]',
+  },
+  'In Progress': {
+    pill: 'bg-sky-50 text-[#0284C7] border-sky-200',
+    dot: 'bg-[#0284C7]',
+  },
+  Completed: {
+    pill: 'bg-emerald-50 text-[#16A34A] border-emerald-200',
+    dot: 'bg-[#16A34A]',
+  },
+  Approved: {
+    pill: 'bg-emerald-50 text-[#16A34A] border-emerald-200',
+    dot: 'bg-[#16A34A]',
+  },
+  Rejected: {
+    pill: 'bg-red-50 text-[#DC2626] border-red-200',
+    dot: 'bg-[#DC2626]',
+  },
+  Cancelled: {
+    pill: 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]',
+    dot: 'bg-[#64748B]',
+  },
 };
 
 const StatusBadge = ({ status }) => {
-  const style = STATUS_STYLES[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+  const cfg = STATUS_CONFIG[status] || {
+    pill: 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]',
+    dot: 'bg-[#64748B]',
+  };
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${style}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border whitespace-nowrap ${cfg.pill}`}
     >
+      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} aria-hidden="true" />
       {status}
     </span>
   );

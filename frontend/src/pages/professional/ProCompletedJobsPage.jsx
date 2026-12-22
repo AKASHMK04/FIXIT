@@ -40,10 +40,10 @@ const ProCompletedJobsPage = () => {
           description="Jobs marked as Completed will appear in this archive."
         />
       ) : (
-        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden shadow-xs">
+        <div className="card-minimal overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs text-[#64748B] uppercase">
+              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs text-[#475569] uppercase">
                 <tr>
                   <th scope="col" className="py-3.5 px-4 font-semibold">Booking ID</th>
                   <th scope="col" className="py-3.5 px-4 font-semibold">Customer</th>
@@ -61,10 +61,10 @@ const ProCompletedJobsPage = () => {
                     </td>
                     <td className="py-3.5 px-4">
                       <p className="font-medium text-[#0F172A]">{job.customerId?.name}</p>
-                      <p className="text-xs text-[#64748B]">{job.customerId?.phone}</p>
+                      <p className="text-xs text-[#475569]">{job.customerId?.phone}</p>
                     </td>
                     <td className="py-3.5 px-4 text-[#0F172A]">{job.serviceId?.name}</td>
-                    <td className="py-3.5 px-4 text-[#64748B] whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-[#475569] whitespace-nowrap">
                       {formatDate(job.completedAt || job.updatedAt)}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-[#0F172A]">

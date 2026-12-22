@@ -2,6 +2,16 @@ const jwt = require('jsonwebtoken');
 
 const COOKIE_NAME = 'fixit_token';
 
+const getCookieOptions = () => {
+  const isProd = process.env.NODE_ENV === 'production';
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+    path: '/',
+  };
+};
+
 const generateTokenAndSetCookie = (res, userId, role) => {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
@@ -13,11 +23,8 @@ const generateTokenAndSetCookie = (res, userId, role) => {
   });
 
   res.cookie(COOKIE_NAME, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    ...getCookieOptions(),
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/',
   });
 
   return token;
@@ -25,11 +32,8 @@ const generateTokenAndSetCookie = (res, userId, role) => {
 
 const clearAuthCookie = (res) => {
   res.cookie(COOKIE_NAME, '', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    ...getCookieOptions(),
     expires: new Date(0),
-    path: '/',
   });
 };
 

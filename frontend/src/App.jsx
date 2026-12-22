@@ -47,7 +47,7 @@ function App() {
             duration: 3500,
             style: {
               borderRadius: '10px',
-              border: '1px solid #E2E8F0',
+              border: '1px solid #E5E7EB',
               fontSize: '14px',
             },
           }}

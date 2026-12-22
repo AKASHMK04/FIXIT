@@ -43,18 +43,18 @@ const ProReviewsPage = () => {
           {reviews.map((rev) => (
             <article
               key={rev._id}
-              className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-3"
+              className="card-minimal p-5 space-y-3"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-blue-50 text-[#2563EB] text-xs font-bold flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-full bg-[#EEF2FF] text-[#4F46E5] text-xs font-bold flex items-center justify-center">
                     {getInitials(rev.customerId?.name)}
                   </div>
                   <div>
                     <h2 className="text-sm font-bold text-[#0F172A]">
                       {rev.customerId?.name || 'Customer'}
                     </h2>
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-[#475569]">
                       {rev.bookingId?.serviceId?.name} &middot; {formatDate(rev.createdAt)}
                     </p>
                   </div>

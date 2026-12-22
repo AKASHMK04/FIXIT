@@ -104,7 +104,7 @@ const CustomerProfilePage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <form
           onSubmit={handleSaveProfile}
-          className="lg:col-span-2 bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-6"
+          className="lg:col-span-2 card-minimal p-6 sm:p-7 space-y-6"
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-[#E2E8F0]">
             {avatarUrl ? (
@@ -114,13 +114,13 @@ const CustomerProfilePage = () => {
                 className="w-18 h-18 rounded-full object-cover border border-[#E2E8F0]"
               />
             ) : (
-              <div className="w-18 h-18 rounded-full bg-blue-50 text-[#2563EB] font-bold text-xl flex items-center justify-center">
+              <div className="w-18 h-18 rounded-full bg-[#EEF2FF] text-[#4F46E5] font-bold text-xl flex items-center justify-center">
                 {getInitials(user?.name)}
               </div>
             )}
             <div>
               <h2 className="text-base font-bold text-[#0F172A]">{user?.name}</h2>
-              <p className="text-xs text-[#64748B] mb-2">{user?.email}</p>
+              <p className="text-xs text-[#475569] mb-2">{user?.email}</p>
               <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer">
                 <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                 Change Photo
@@ -132,7 +132,7 @@ const CustomerProfilePage = () => {
                 />
               </label>
               {profileFile && (
-                <span className="ml-2 text-xs text-[#2563EB]">{profileFile.name}</span>
+                <span className="ml-2 text-xs text-[#4F46E5]">{profileFile.name}</span>
               )}
             </div>
           </div>
@@ -179,14 +179,14 @@ const CustomerProfilePage = () => {
                     className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]"
                   >
                     <div className="flex items-start gap-2.5 text-sm">
-                      <MapPin className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
+                      <MapPin className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <span className="text-xs font-bold text-[#0F172A] uppercase">
                           {addr.label || 'Address'}
                         </span>
                         <p className="text-sm text-[#0F172A]">{addr.fullAddress}</p>
                         {(addr.city || addr.pincode) && (
-                          <p className="text-xs text-[#64748B]">
+                          <p className="text-xs text-[#475569]">
                             {[addr.city, addr.pincode].filter(Boolean).join(' - ')}
                           </p>
                         )}
@@ -206,7 +206,7 @@ const CustomerProfilePage = () => {
             )}
 
             <div className="p-4 rounded-xl border border-dashed border-[#E2E8F0] space-y-3 bg-[#F8FAFC]/50">
-              <p className="text-xs font-semibold text-[#64748B]">Add New Address</p>
+              <p className="text-xs font-semibold text-[#475569]">Add New Address</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <input
                   type="text"
@@ -241,7 +241,7 @@ const CustomerProfilePage = () => {
                 <button
                   type="button"
                   onClick={handleAddAddress}
-                  className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg border border-[#2563EB] text-[#2563EB] hover:bg-blue-50 text-xs font-semibold"
+                  className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg border border-[#4F46E5] text-[#4F46E5] hover:bg-[#EEF2FF] text-xs font-semibold"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                   Add
@@ -254,7 +254,7 @@ const CustomerProfilePage = () => {
             <button
               type="submit"
               disabled={savingProfile}
-              className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
+              className="px-5 py-2.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
             >
               {savingProfile ? 'Saving Changes...' : 'Save Profile Changes'}
             </button>
@@ -264,7 +264,7 @@ const CustomerProfilePage = () => {
         {/* Change Password */}
         <form
           onSubmit={handlePasswordChange}
-          className="bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-4 h-fit"
+          className="card-minimal p-6 space-y-4 h-fit"
         >
           <h2 className="text-base font-bold text-[#0F172A]">Change Password</h2>
           <div>

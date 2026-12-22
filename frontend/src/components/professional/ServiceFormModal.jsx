@@ -98,16 +98,16 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
       }}
       closedby="any"
     >
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl max-w-lg mx-auto overflow-hidden">
+      <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-lg max-w-lg mx-auto overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
-          <h1 id="service-modal-title" className="text-lg font-bold text-[#0F172A]">
+          <h1 id="service-modal-title" className="text-lg font-semibold text-[#0F172A]">
             {initialService ? 'Edit Service' : 'Add New Service'}
           </h1>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close service form"
-            className="p-2 rounded-lg text-[#64748B] hover:bg-slate-200/60"
+            className="p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -115,7 +115,7 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75dvh] overflow-y-auto">
           <div>
-            <label htmlFor="svc-name" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+            <label htmlFor="svc-name" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
               Service Name <span className="text-[#DC2626]">*</span>
             </label>
             <input
@@ -126,20 +126,20 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Split AC Foam-Jet Deep Service"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A] min-h-[44px]"
+              className="input-field"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="svc-cat" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+              <label htmlFor="svc-cat" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
                 Category <span className="text-[#DC2626]">*</span>
               </label>
               <select
                 id="svc-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-[#0F172A] min-h-[44px]"
+                className="input-field"
               >
                 {CATEGORY_NAMES.map((c) => (
                   <option key={c} value={c}>
@@ -150,7 +150,7 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
             </div>
 
             <div>
-              <label htmlFor="svc-price" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+              <label htmlFor="svc-price" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
                 Estimated Price (INR) <span className="text-[#DC2626]">*</span>
               </label>
               <input
@@ -161,14 +161,14 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="499"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A] min-h-[44px]"
+                className="input-field tabular-nums"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="svc-duration" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+              <label htmlFor="svc-duration" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
                 Estimated Duration <span className="text-[#DC2626]">*</span>
               </label>
               <input
@@ -178,7 +178,7 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
                 placeholder="e.g. 60 mins"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A] min-h-[44px]"
+                className="input-field"
               />
             </div>
 
@@ -188,7 +188,7 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="w-4 h-4 accent-[#2563EB] rounded"
+                  className="w-4 h-4 accent-[#4F46E5] rounded"
                 />
                 <span className="text-sm font-medium text-[#0F172A]">Active &amp; Bookable</span>
               </label>
@@ -196,7 +196,7 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
           </div>
 
           <div>
-            <label htmlFor="svc-desc" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+            <label htmlFor="svc-desc" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
               Description <span className="text-[#DC2626]">*</span>
             </label>
             <textarea
@@ -206,12 +206,12 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Explain what is included in this service..."
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#0F172A]"
+              className="input-field min-h-[92px]"
             />
           </div>
 
           <div>
-            <label htmlFor="svc-img" className="block text-sm font-medium text-[#0F172A] mb-1.5">
+            <label htmlFor="svc-img" className="block text-[13px] font-medium text-[#0F172A] mb-1.5">
               Service Image (optional)
             </label>
             <input
@@ -219,23 +219,15 @@ const ServiceFormModal = ({ open, onClose, initialService = null, defaultCategor
               type="file"
               accept="image/png,image/jpeg,image/webp"
               onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-              className="w-full text-sm text-[#64748B] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-[#E2E8F0] file:text-xs file:font-semibold file:bg-slate-50 file:text-[#0F172A]"
+              className="w-full text-sm text-[#64748B] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border file:border-[#E2E8F0] file:text-xs file:font-medium file:bg-[#F8FAFC] file:text-[#0F172A]"
             />
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#0F172A] min-h-[44px]"
-            >
+            <button type="button" onClick={onClose} className="btn-secondary">
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1E40AF] text-white text-sm font-semibold min-h-[44px] disabled:opacity-60"
-            >
+            <button type="submit" disabled={submitting} className="btn-primary">
               {submitting ? 'Saving...' : initialService ? 'Update Service' : 'Create Service'}
             </button>
           </div>
