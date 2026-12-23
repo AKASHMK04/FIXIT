@@ -1,10 +1,29 @@
 import axios from 'axios';
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+const SESSION_TOKEN_KEY = 'fixit_session_token';
+
+export const setSessionToken = (token) => {
+  if (token) {
+    sessionStorage.setItem(SESSION_TOKEN_KEY, token);
+  } else {
+    sessionStorage.removeItem(SESSION_TOKEN_KEY);
+  }
+};
+
+export const getSessionToken = () => sessionStorage.getItem(SESSION_TOKEN_KEY);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
+});
+
+api.interceptors.request.use((config) => {
+  const token = getSessionToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 api.interceptors.response.use(

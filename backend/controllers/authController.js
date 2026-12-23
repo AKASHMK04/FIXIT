@@ -117,7 +117,7 @@ const register = async (req, res, next) => {
       }
     }
 
-    generateTokenAndSetCookie(res, user._id, user.role);
+    const token = generateTokenAndSetCookie(res, user._id, user.role);
 
     res.status(201).json({
       success: true,
@@ -125,6 +125,7 @@ const register = async (req, res, next) => {
         accountRole === 'professional'
           ? 'Professional account created. Complete your profile while awaiting verification.'
           : 'Customer account created successfully.',
+      token,
       user: sanitizeUser(user),
       professionalProfile,
     });
@@ -181,11 +182,12 @@ const login = async (req, res, next) => {
       professionalProfile = await ProfessionalProfile.findOne({ userId: user._id });
     }
 
-    generateTokenAndSetCookie(res, user._id, user.role);
+    const token = generateTokenAndSetCookie(res, user._id, user.role);
 
     res.json({
       success: true,
       message: 'Logged in successfully.',
+      token,
       user: sanitizeUser(user),
       professionalProfile,
     });

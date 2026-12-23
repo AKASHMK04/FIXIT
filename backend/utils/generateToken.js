@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const COOKIE_NAME = 'fixit_token';
 
 const getCookieOptions = () => {
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
   return {
     httpOnly: true,
     secure: isProd,

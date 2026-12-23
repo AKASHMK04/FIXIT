@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import api from '../services/api';
+import api, { setSessionToken } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -14,6 +14,7 @@ export const AuthProvider = ({ children }) => {
       setUser(data.user);
       setProfessionalProfile(data.professionalProfile || null);
     } catch {
+      setSessionToken(null);
       setUser(null);
       setProfessionalProfile(null);
     } finally {
@@ -27,6 +28,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (payload) => {
     const { data } = await api.post('/auth/register', payload);
+    if (data.token) setSessionToken(data.token);
     setUser(data.user);
     setProfessionalProfile(data.professionalProfile || null);
     return data;
@@ -34,6 +36,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (payload) => {
     const { data } = await api.post('/auth/login', payload);
+    if (data.token) setSessionToken(data.token);
     setUser(data.user);
     setProfessionalProfile(data.professionalProfile || null);
     return data;
@@ -43,6 +46,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await api.post('/auth/logout');
     } finally {
+      setSessionToken(null);
       setUser(null);
       setProfessionalProfile(null);
     }

@@ -4,10 +4,12 @@ const { COOKIE_NAME } = require('../utils/generateToken');
 
 const protect = async (req, res, next) => {
   try {
-    let token = req.cookies?.[COOKIE_NAME];
-
-    if (!token && req.headers.authorization?.startsWith('Bearer ')) {
+    // Prefer explicit per-tab Bearer token when sent so multiple tabs can stay signed in to different roles
+    let token = null;
+    if (req.headers.authorization?.startsWith('Bearer ')) {
       token = req.headers.authorization.split(' ')[1];
+    } else {
+      token = req.cookies?.[COOKIE_NAME];
     }
 
     if (!token) {
